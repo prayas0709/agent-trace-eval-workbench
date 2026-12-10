@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Flightdeck - agent trace and eval workbench</title>
+<meta name="description" content="Trace viewer and eval harness for tool-using agents: span waterfall, token and cost accounting, pass rates and a failure taxonomy." />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Flightdeck</h1>
+      <p>Trace and eval workbench for tool-using agents</p>
+    </div>
+  </div>
+  <div class="meta" id="meta">Loading traces&hellip;</div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Run summary"></section>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button class="tab" role="tab" data-view="runs" aria-selected="true">Runs</button>
+    <button class="tab" role="tab" data-view="evals" aria-selected="false">Evals</button>
+    <button class="tab" role="tab" data-view="failures" aria-selected="false">Failures</button>
+  </nav>
+
+  <section class="view" id="view-runs">
+    <div class="runlist" id="runlist"></div>
+    <div class="trace" id="trace"></div>
+  </section>
+
+  <section class="view" id="view-evals" hidden></section>
+  <section class="view" id="view-failures" hidden></section>
+
+  <footer class="foot">
+    <span>Portfolio project. The policy, the mock backend and the tickets are made up; every trace here is a real execution of <code>agent/policy.py</code>.</span>
+  </footer>
+</main>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

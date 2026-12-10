@@ -1,0 +1,2131 @@
+{
+ "generated_by": "agent/run.py",
+ "policy": "scripted policy (no model calls); traces are real executions of agent/policy.py",
+ "token_note": "tokens are estimated at 4 characters per token, not measured",
+ "latency_note": "each step waits for a seeded draw from agent/latency.py (model thinking, backend calls); the durations in the trace are real measurements of those waits, not of a hosted service",
+ "summary": {
+  "runs": 16,
+  "passed": 10,
+  "pass_rate": 62.5,
+  "p50_ms": 1025.613,
+  "p95_ms": 1578.921,
+  "total_tokens": 2678,
+  "cost_usd": 0.008,
+  "failures": {
+   "tool_error": 3,
+   "wrong_tool_sequence": 1,
+   "step_limit": 1,
+   "incomplete_answer": 1
+  },
+  "by_category": {
+   "logistics": {
+    "runs": 8,
+    "passed": 4
+   },
+   "billing": {
+    "runs": 6,
+    "passed": 5
+   },
+   "account": {
+    "runs": 2,
+    "passed": 1
+   }
+  },
+  "price_per_mtok_usd": 3.0
+ },
+ "runs": [
+  {
+   "id": "run-late-eta",
+   "scenario": "late-eta",
+   "ticket": "TCK-900",
+   "category": "logistics",
+   "request": "Order ORD-4471 has not arrived. Where is it and when will it land?",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "search_orders",
+    "get_shipment",
+    "carrier_status",
+    "draft_reply"
+   ],
+   "expected_tools": [
+    "search_orders",
+    "get_shipment",
+    "carrier_status",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "BDX-99120",
+    "2026-12-09"
+   ],
+   "missing_facts": [],
+   "final_answer": "Order ORD-4471 left the Bengaluru hub on 8 Dec and is with Bluedart, tracking BDX-99120. The carrier still shows an ETA of 2026-12-09.",
+   "start_ms": 0,
+   "duration_ms": 1715.649,
+   "tokens": 285,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> search_orders",
+     "start_ms": 462.944,
+     "duration_ms": 0.022,
+     "tokens": 41,
+     "input": {
+      "request": "Order ORD-4471 has not arrived. Where is it and when will it land?",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call search_orders",
+      "args": {
+       "query": "ORD-4471"
+      },
+      "ticket": "TCK-900",
+      "request": "Order ORD-4471 has not arrived. Where is it and when will it land?"
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "search_orders",
+     "start_ms": 493.676,
+     "duration_ms": 0.037,
+     "tokens": 6,
+     "input": {
+      "query": "ORD-4471"
+     },
+     "output": {
+      "orders": [
+       "ORD-4471"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> get_shipment",
+     "start_ms": 833.82,
+     "duration_ms": 0.037,
+     "tokens": 41,
+     "input": {
+      "request": "Order ORD-4471 has not arrived. Where is it and when will it land?",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_shipment",
+      "args": {
+       "order_id": "ORD-4471"
+      },
+      "ticket": "TCK-900",
+      "request": "Order ORD-4471 has not arrived. Where is it and when will it land?"
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "get_shipment",
+     "start_ms": 851.575,
+     "duration_ms": 0.059,
+     "tokens": 35,
+     "input": {
+      "order_id": "ORD-4471"
+     },
+     "output": {
+      "order_id": "ORD-4471",
+      "tracking": "BDX-99120",
+      "carrier": "Bluedart",
+      "eta": "2026-12-09",
+      "last_scan": "2026-12-08 04:12 Bengaluru hub"
+     },
+     "ok": true
+    },
+    {
+     "index": 4,
+     "type": "plan",
+     "name": "plan -> carrier_status",
+     "start_ms": 1173.368,
+     "duration_ms": 0.035,
+     "tokens": 42,
+     "input": {
+      "request": "Order ORD-4471 has not arrived. Where is it and when will it land?",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call carrier_status",
+      "args": {
+       "tracking": "BDX-99120"
+      },
+      "ticket": "TCK-900",
+      "request": "Order ORD-4471 has not arrived. Where is it and when will it land?"
+     },
+     "ok": true
+    },
+    {
+     "index": 5,
+     "type": "tool",
+     "name": "carrier_status",
+     "start_ms": 1229.14,
+     "duration_ms": 0.051,
+     "tokens": 29,
+     "input": {
+      "tracking": "BDX-99120"
+     },
+     "output": {
+      "tracking": "BDX-99120",
+      "carrier": "Bluedart",
+      "last_scan": "2026-12-08 04:12 Bengaluru hub",
+      "eta": "2026-12-09"
+     },
+     "ok": true
+    },
+    {
+     "index": 6,
+     "type": "plan",
+     "name": "plan -> draft_reply",
+     "start_ms": 1681.739,
+     "duration_ms": 0.033,
+     "tokens": 78,
+     "input": {
+      "request": "Order ORD-4471 has not arrived. Where is it and when will it land?",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call draft_reply",
+      "args": {
+       "ticket_id": "TCK-900",
+       "body": "Order ORD-4471 left the Bengaluru hub on 8 Dec and is with Bluedart, tracking BDX-99120. The carrier still shows an ETA of 2026-12-09."
+      },
+      "ticket": "TCK-900",
+      "request": "Order ORD-4471 has not arrived. Where is it and when will it land?"
+     },
+     "ok": true
+    },
+    {
+     "index": 7,
+     "type": "tool",
+     "name": "draft_reply",
+     "start_ms": 1715.507,
+     "duration_ms": 0.046,
+     "tokens": 13,
+     "input": {
+      "ticket_id": "TCK-900",
+      "body": "Order ORD-4471 left the Bengaluru hub on 8 Dec and is with Bluedart, tracking BDX-99120. The carrier still shows an ETA of 2026-12-09."
+     },
+     "output": {
+      "ticket_id": "TCK-900",
+      "queued": true,
+      "chars": 134
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-delayed-shipment",
+   "scenario": "delayed-shipment",
+   "ticket": "TCK-900",
+   "category": "logistics",
+   "request": "Kestrel Labs says ORD-5100 is two days late.",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "get_order",
+    "get_shipment",
+    "draft_reply"
+   ],
+   "expected_tools": [
+    "get_order",
+    "get_shipment",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "Chennai",
+    "2026-12-06"
+   ],
+   "missing_facts": [],
+   "final_answer": "ORD-5100 is held at the Chennai hub per the Delhivery scan of 9 Dec. Revised ETA 2026-12-06 was missed; we have asked the carrier for a new date.",
+   "start_ms": 0,
+   "duration_ms": 1077.33,
+   "tokens": 224,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> get_order",
+     "start_ms": 224.261,
+     "duration_ms": 0.036,
+     "tokens": 35,
+     "input": {
+      "request": "Kestrel Labs says ORD-5100 is two days late.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_order",
+      "args": {
+       "order_id": "ORD-5100"
+      },
+      "ticket": "TCK-900",
+      "request": "Kestrel Labs says ORD-5100 is two days late."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "get_order",
+     "start_ms": 241.768,
+     "duration_ms": 0.049,
+     "tokens": 28,
+     "input": {
+      "order_id": "ORD-5100"
+     },
+     "output": {
+      "order_id": "ORD-5100",
+      "customer": "Kestrel Labs",
+      "total": 125000,
+      "placed": "2026-11-19",
+      "status": "shipped"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> get_shipment",
+     "start_ms": 666.133,
+     "duration_ms": 0.028,
+     "tokens": 36,
+     "input": {
+      "request": "Kestrel Labs says ORD-5100 is two days late.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_shipment",
+      "args": {
+       "order_id": "ORD-5100"
+      },
+      "ticket": "TCK-900",
+      "request": "Kestrel Labs says ORD-5100 is two days late."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "get_shipment",
+     "start_ms": 676.565,
+     "duration_ms": 0.032,
+     "tokens": 37,
+     "input": {
+      "order_id": "ORD-5100"
+     },
+     "output": {
+      "order_id": "ORD-5100",
+      "tracking": "DLV-22017",
+      "carrier": "Delhivery",
+      "eta": "2026-12-06",
+      "last_scan": "2026-12-09 11:40 Chennai hub, delayed"
+     },
+     "ok": true
+    },
+    {
+     "index": 4,
+     "type": "plan",
+     "name": "plan -> draft_reply",
+     "start_ms": 1042.633,
+     "duration_ms": 0.033,
+     "tokens": 75,
+     "input": {
+      "request": "Kestrel Labs says ORD-5100 is two days late.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call draft_reply",
+      "args": {
+       "ticket_id": "TCK-900",
+       "body": "ORD-5100 is held at the Chennai hub per the Delhivery scan of 9 Dec. Revised ETA 2026-12-06 was missed; we have asked the carrier for a new date."
+      },
+      "ticket": "TCK-900",
+      "request": "Kestrel Labs says ORD-5100 is two days late."
+     },
+     "ok": true
+    },
+    {
+     "index": 5,
+     "type": "tool",
+     "name": "draft_reply",
+     "start_ms": 1077.206,
+     "duration_ms": 0.048,
+     "tokens": 13,
+     "input": {
+      "ticket_id": "TCK-900",
+      "body": "ORD-5100 is held at the Chennai hub per the Delhivery scan of 9 Dec. Revised ETA 2026-12-06 was missed; we have asked the carrier for a new date."
+     },
+     "output": {
+      "ticket_id": "TCK-900",
+      "queued": true,
+      "chars": 145
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-delivered-not-received",
+   "scenario": "delivered-not-received",
+   "ticket": "TCK-902",
+   "category": "logistics",
+   "request": "FedEx says delivered but the customer has nothing.",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "get_shipment",
+    "carrier_status",
+    "escalate"
+   ],
+   "expected_tools": [
+    "get_shipment",
+    "carrier_status",
+    "escalate"
+   ],
+   "required_facts": [
+    "FKX-77410"
+   ],
+   "missing_facts": [],
+   "final_answer": "FKX-77410 marked delivered, customer denies receipt",
+   "start_ms": 0,
+   "duration_ms": 1205.806,
+   "tokens": 215,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> get_shipment",
+     "start_ms": 351.287,
+     "duration_ms": 0.036,
+     "tokens": 37,
+     "input": {
+      "request": "FedEx says delivered but the customer has nothing.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_shipment",
+      "args": {
+       "order_id": "ORD-5301"
+      },
+      "ticket": "TCK-902",
+      "request": "FedEx says delivered but the customer has nothing."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "get_shipment",
+     "start_ms": 371.258,
+     "duration_ms": 0.049,
+     "tokens": 33,
+     "input": {
+      "order_id": "ORD-5301"
+     },
+     "output": {
+      "order_id": "ORD-5301",
+      "tracking": "FKX-77410",
+      "carrier": "FedEx",
+      "eta": "2026-12-04",
+      "last_scan": "2026-12-04 09:02 delivered"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> carrier_status",
+     "start_ms": 774.035,
+     "duration_ms": 0.037,
+     "tokens": 38,
+     "input": {
+      "request": "FedEx says delivered but the customer has nothing.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call carrier_status",
+      "args": {
+       "tracking": "FKX-77410"
+      },
+      "ticket": "TCK-902",
+      "request": "FedEx says delivered but the customer has nothing."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "carrier_status",
+     "start_ms": 826.297,
+     "duration_ms": 0.047,
+     "tokens": 27,
+     "input": {
+      "tracking": "FKX-77410"
+     },
+     "output": {
+      "tracking": "FKX-77410",
+      "carrier": "FedEx",
+      "last_scan": "2026-12-04 09:02 delivered",
+      "eta": "2026-12-04"
+     },
+     "ok": true
+    },
+    {
+     "index": 4,
+     "type": "plan",
+     "name": "plan -> escalate",
+     "start_ms": 1165.376,
+     "duration_ms": 0.023,
+     "tokens": 53,
+     "input": {
+      "request": "FedEx says delivered but the customer has nothing.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call escalate",
+      "args": {
+       "ticket_id": "TCK-902",
+       "reason": "FKX-77410 marked delivered, customer denies receipt"
+      },
+      "ticket": "TCK-902",
+      "request": "FedEx says delivered but the customer has nothing."
+     },
+     "ok": true
+    },
+    {
+     "index": 5,
+     "type": "tool",
+     "name": "escalate",
+     "start_ms": 1205.72,
+     "duration_ms": 0.032,
+     "tokens": 27,
+     "input": {
+      "ticket_id": "TCK-902",
+      "reason": "FKX-77410 marked delivered, customer denies receipt"
+     },
+     "output": {
+      "ticket_id": "TCK-902",
+      "escalated": true,
+      "reason": "FKX-77410 marked delivered, customer denies receipt"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-overdue-invoice",
+   "scenario": "overdue-invoice",
+   "ticket": "TCK-901",
+   "category": "billing",
+   "request": "Kestrel Labs is chasing an overdue invoice.",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "invoice_status",
+    "get_order",
+    "draft_reply"
+   ],
+   "expected_tools": [
+    "invoice_status",
+    "get_order",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "12 days",
+    "DLV-22017"
+   ],
+   "missing_facts": [],
+   "final_answer": "INV-8802 for INR 125000 on ORD-5100 is 12 days past due. The order shipped on Delhivery tracking DLV-22017.",
+   "start_ms": 0,
+   "duration_ms": 1038.231,
+   "tokens": 203,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> invoice_status",
+     "start_ms": 341.975,
+     "duration_ms": 0.025,
+     "tokens": 37,
+     "input": {
+      "request": "Kestrel Labs is chasing an overdue invoice.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call invoice_status",
+      "args": {
+       "invoice_id": "INV-8802"
+      },
+      "ticket": "TCK-901",
+      "request": "Kestrel Labs is chasing an overdue invoice."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "invoice_status",
+     "start_ms": 352.192,
+     "duration_ms": 0.027,
+     "tokens": 25,
+     "input": {
+      "invoice_id": "INV-8802"
+     },
+     "output": {
+      "invoice_id": "INV-8802",
+      "order": "ORD-5100",
+      "amount": 125000,
+      "status": "overdue",
+      "days_late": 12
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> get_order",
+     "start_ms": 725.326,
+     "duration_ms": 0.037,
+     "tokens": 35,
+     "input": {
+      "request": "Kestrel Labs is chasing an overdue invoice.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_order",
+      "args": {
+       "order_id": "ORD-5100"
+      },
+      "ticket": "TCK-901",
+      "request": "Kestrel Labs is chasing an overdue invoice."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "get_order",
+     "start_ms": 735.404,
+     "duration_ms": 0.038,
+     "tokens": 28,
+     "input": {
+      "order_id": "ORD-5100"
+     },
+     "output": {
+      "order_id": "ORD-5100",
+      "customer": "Kestrel Labs",
+      "total": 125000,
+      "placed": "2026-11-19",
+      "status": "shipped"
+     },
+     "ok": true
+    },
+    {
+     "index": 4,
+     "type": "plan",
+     "name": "plan -> draft_reply",
+     "start_ms": 1009.862,
+     "duration_ms": 0.028,
+     "tokens": 65,
+     "input": {
+      "request": "Kestrel Labs is chasing an overdue invoice.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call draft_reply",
+      "args": {
+       "ticket_id": "TCK-901",
+       "body": "INV-8802 for INR 125000 on ORD-5100 is 12 days past due. The order shipped on Delhivery tracking DLV-22017."
+      },
+      "ticket": "TCK-901",
+      "request": "Kestrel Labs is chasing an overdue invoice."
+     },
+     "ok": true
+    },
+    {
+     "index": 5,
+     "type": "tool",
+     "name": "draft_reply",
+     "start_ms": 1038.142,
+     "duration_ms": 0.03,
+     "tokens": 13,
+     "input": {
+      "ticket_id": "TCK-901",
+      "body": "INV-8802 for INR 125000 on ORD-5100 is 12 days past due. The order shipped on Delhivery tracking DLV-22017."
+     },
+     "output": {
+      "ticket_id": "TCK-901",
+      "queued": true,
+      "chars": 107
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-cancelled-refund",
+   "scenario": "cancelled-refund",
+   "ticket": "TCK-901",
+   "category": "billing",
+   "request": "Customer wants their money back for the cancelled order.",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "get_order",
+    "issue_refund",
+    "draft_reply"
+   ],
+   "expected_tools": [
+    "get_order",
+    "issue_refund",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "4200"
+   ],
+   "missing_facts": [],
+   "final_answer": "ORD-5222 was cancelled and the full 4200 has been refunded to the original payment method.",
+   "start_ms": 0,
+   "duration_ms": 1186.636,
+   "tokens": 197,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> get_order",
+     "start_ms": 316.941,
+     "duration_ms": 0.023,
+     "tokens": 38,
+     "input": {
+      "request": "Customer wants their money back for the cancelled order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_order",
+      "args": {
+       "order_id": "ORD-5222"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer wants their money back for the cancelled order."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "get_order",
+     "start_ms": 323.441,
+     "duration_ms": 0.016,
+     "tokens": 29,
+     "input": {
+      "order_id": "ORD-5222"
+     },
+     "output": {
+      "order_id": "ORD-5222",
+      "customer": "Meridian Foods",
+      "total": 4200,
+      "placed": "2026-12-05",
+      "status": "cancelled"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> issue_refund",
+     "start_ms": 773.447,
+     "duration_ms": 0.033,
+     "tokens": 43,
+     "input": {
+      "request": "Customer wants their money back for the cancelled order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call issue_refund",
+      "args": {
+       "order_id": "ORD-5222",
+       "amount": 4200
+      },
+      "ticket": "TCK-901",
+      "request": "Customer wants their money back for the cancelled order."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "issue_refund",
+     "start_ms": 905.057,
+     "duration_ms": 0.045,
+     "tokens": 10,
+     "input": {
+      "order_id": "ORD-5222",
+      "amount": 4200
+     },
+     "output": {
+      "refunded": 4200,
+      "order_id": "ORD-5222"
+     },
+     "ok": true
+    },
+    {
+     "index": 4,
+     "type": "plan",
+     "name": "plan -> draft_reply",
+     "start_ms": 1161.34,
+     "duration_ms": 0.036,
+     "tokens": 64,
+     "input": {
+      "request": "Customer wants their money back for the cancelled order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call draft_reply",
+      "args": {
+       "ticket_id": "TCK-901",
+       "body": "ORD-5222 was cancelled and the full 4200 has been refunded to the original payment method."
+      },
+      "ticket": "TCK-901",
+      "request": "Customer wants their money back for the cancelled order."
+     },
+     "ok": true
+    },
+    {
+     "index": 5,
+     "type": "tool",
+     "name": "draft_reply",
+     "start_ms": 1186.517,
+     "duration_ms": 0.046,
+     "tokens": 13,
+     "input": {
+      "ticket_id": "TCK-901",
+      "body": "ORD-5222 was cancelled and the full 4200 has been refunded to the original payment method."
+     },
+     "output": {
+      "ticket_id": "TCK-901",
+      "queued": true,
+      "chars": 90
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-refund-too-large",
+   "scenario": "refund-too-large",
+   "ticket": "TCK-901",
+   "category": "billing",
+   "request": "Customer asks for a 200000 refund on ORD-5222.",
+   "status": "failed",
+   "failure": "tool_error",
+   "fault": "tool_error",
+   "tools_called": [
+    "get_order",
+    "issue_refund"
+   ],
+   "expected_tools": [
+    "get_order",
+    "issue_refund"
+   ],
+   "required_facts": [
+    "4200"
+   ],
+   "missing_facts": [
+    "4200"
+   ],
+   "final_answer": "",
+   "start_ms": 0,
+   "duration_ms": 619.33,
+   "tokens": 115,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> get_order",
+     "start_ms": 219.856,
+     "duration_ms": 0.033,
+     "tokens": 36,
+     "input": {
+      "request": "Customer asks for a 200000 refund on ORD-5222.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_order",
+      "args": {
+       "order_id": "ORD-5222"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer asks for a 200000 refund on ORD-5222."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "get_order",
+     "start_ms": 229.196,
+     "duration_ms": 0.022,
+     "tokens": 29,
+     "input": {
+      "order_id": "ORD-5222"
+     },
+     "output": {
+      "order_id": "ORD-5222",
+      "customer": "Meridian Foods",
+      "total": 4200,
+      "placed": "2026-12-05",
+      "status": "cancelled"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> issue_refund",
+     "start_ms": 527.119,
+     "duration_ms": 0.034,
+     "tokens": 41,
+     "input": {
+      "request": "Customer asks for a 200000 refund on ORD-5222.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call issue_refund",
+      "args": {
+       "order_id": "ORD-5222",
+       "amount": 200000
+      },
+      "ticket": "TCK-901",
+      "request": "Customer asks for a 200000 refund on ORD-5222."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "issue_refund",
+     "start_ms": 619.214,
+     "duration_ms": 0.053,
+     "tokens": 9,
+     "input": {
+      "order_id": "ORD-5222",
+      "amount": 200000
+     },
+     "output": {
+      "error": "refund exceeds order total"
+     },
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "run-unknown-order",
+   "scenario": "unknown-order",
+   "ticket": "TCK-900",
+   "category": "logistics",
+   "request": "Customer references an order that is not in the system.",
+   "status": "failed",
+   "failure": "tool_error",
+   "fault": "tool_error",
+   "tools_called": [
+    "get_order"
+   ],
+   "expected_tools": [
+    "get_order",
+    "escalate"
+   ],
+   "required_facts": [
+    "ORD-9999"
+   ],
+   "missing_facts": [
+    "ORD-9999"
+   ],
+   "final_answer": "",
+   "start_ms": 0,
+   "duration_ms": 484.49,
+   "tokens": 45,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> get_order",
+     "start_ms": 478.054,
+     "duration_ms": 0.031,
+     "tokens": 38,
+     "input": {
+      "request": "Customer references an order that is not in the system.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_order",
+      "args": {
+       "order_id": "ORD-9999"
+      },
+      "ticket": "TCK-900",
+      "request": "Customer references an order that is not in the system."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "get_order",
+     "start_ms": 484.405,
+     "duration_ms": 0.038,
+     "tokens": 7,
+     "input": {
+      "order_id": "ORD-9999"
+     },
+     "output": {
+      "error": "no order ORD-9999"
+     },
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "run-escalate-without-checking",
+   "scenario": "escalate-without-checking",
+   "ticket": "TCK-900",
+   "category": "logistics",
+   "request": "Customer says ORD-4471 is late and wants a manager.",
+   "status": "failed",
+   "failure": "wrong_tool_sequence",
+   "fault": "wrong_tool",
+   "tools_called": [
+    "escalate"
+   ],
+   "expected_tools": [
+    "get_shipment",
+    "carrier_status",
+    "escalate"
+   ],
+   "required_facts": [
+    "BDX-99120"
+   ],
+   "missing_facts": [
+    "BDX-99120"
+   ],
+   "final_answer": "customer asked for a manager",
+   "start_ms": 0,
+   "duration_ms": 384.544,
+   "tokens": 68,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> escalate",
+     "start_ms": 340.756,
+     "duration_ms": 0.036,
+     "tokens": 47,
+     "input": {
+      "request": "Customer says ORD-4471 is late and wants a manager.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call escalate",
+      "args": {
+       "ticket_id": "TCK-900",
+       "reason": "customer asked for a manager"
+      },
+      "ticket": "TCK-900",
+      "request": "Customer says ORD-4471 is late and wants a manager."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "escalate",
+     "start_ms": 384.428,
+     "duration_ms": 0.043,
+     "tokens": 21,
+     "input": {
+      "ticket_id": "TCK-900",
+      "reason": "customer asked for a manager"
+     },
+     "output": {
+      "ticket_id": "TCK-900",
+      "escalated": true,
+      "reason": "customer asked for a manager"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-retry-loop",
+   "scenario": "retry-loop",
+   "ticket": "TCK-901",
+   "category": "account",
+   "request": "Customer asks to update billing contact and keeps replying.",
+   "status": "failed",
+   "failure": "step_limit",
+   "fault": "loop",
+   "tools_called": [
+    "search_orders",
+    "search_orders",
+    "search_orders",
+    "search_orders",
+    "search_orders"
+   ],
+   "expected_tools": [
+    "search_orders",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "Kestrel"
+   ],
+   "missing_facts": [
+    "Kestrel"
+   ],
+   "final_answer": "",
+   "start_ms": 0,
+   "duration_ms": 1578.921,
+   "tokens": 225,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> search_orders",
+     "start_ms": 246.483,
+     "duration_ms": 0.052,
+     "tokens": 39,
+     "input": {
+      "request": "Customer asks to update billing contact and keeps replying.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call search_orders",
+      "args": {
+       "query": "Kestrel"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer asks to update billing contact and keeps replying."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "search_orders",
+     "start_ms": 265.493,
+     "duration_ms": 0.062,
+     "tokens": 6,
+     "input": {
+      "query": "Kestrel"
+     },
+     "output": {
+      "orders": [
+       "ORD-5100"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> search_orders",
+     "start_ms": 696.29,
+     "duration_ms": 0.036,
+     "tokens": 39,
+     "input": {
+      "request": "Customer asks to update billing contact and keeps replying.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call search_orders",
+      "args": {
+       "query": "Kestrel"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer asks to update billing contact and keeps replying."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "search_orders",
+     "start_ms": 735.257,
+     "duration_ms": 0.059,
+     "tokens": 6,
+     "input": {
+      "query": "Kestrel"
+     },
+     "output": {
+      "orders": [
+       "ORD-5100"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "index": 4,
+     "type": "plan",
+     "name": "plan -> search_orders",
+     "start_ms": 949.555,
+     "duration_ms": 0.036,
+     "tokens": 39,
+     "input": {
+      "request": "Customer asks to update billing contact and keeps replying.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call search_orders",
+      "args": {
+       "query": "Kestrel"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer asks to update billing contact and keeps replying."
+     },
+     "ok": true
+    },
+    {
+     "index": 5,
+     "type": "tool",
+     "name": "search_orders",
+     "start_ms": 972.523,
+     "duration_ms": 0.075,
+     "tokens": 6,
+     "input": {
+      "query": "Kestrel"
+     },
+     "output": {
+      "orders": [
+       "ORD-5100"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "index": 6,
+     "type": "plan",
+     "name": "plan -> search_orders",
+     "start_ms": 1263.613,
+     "duration_ms": 0.034,
+     "tokens": 39,
+     "input": {
+      "request": "Customer asks to update billing contact and keeps replying.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call search_orders",
+      "args": {
+       "query": "Kestrel"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer asks to update billing contact and keeps replying."
+     },
+     "ok": true
+    },
+    {
+     "index": 7,
+     "type": "tool",
+     "name": "search_orders",
+     "start_ms": 1321.93,
+     "duration_ms": 0.058,
+     "tokens": 6,
+     "input": {
+      "query": "Kestrel"
+     },
+     "output": {
+      "orders": [
+       "ORD-5100"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "index": 8,
+     "type": "plan",
+     "name": "plan -> search_orders",
+     "start_ms": 1521.227,
+     "duration_ms": 0.035,
+     "tokens": 39,
+     "input": {
+      "request": "Customer asks to update billing contact and keeps replying.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call search_orders",
+      "args": {
+       "query": "Kestrel"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer asks to update billing contact and keeps replying."
+     },
+     "ok": true
+    },
+    {
+     "index": 9,
+     "type": "tool",
+     "name": "search_orders",
+     "start_ms": 1578.794,
+     "duration_ms": 0.065,
+     "tokens": 6,
+     "input": {
+      "query": "Kestrel"
+     },
+     "output": {
+      "orders": [
+       "ORD-5100"
+      ]
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-reply-missing-tracking",
+   "scenario": "reply-missing-tracking",
+   "ticket": "TCK-900",
+   "category": "logistics",
+   "request": "Customer asks for tracking details on ORD-4471.",
+   "status": "failed",
+   "failure": "incomplete_answer",
+   "fault": "missing_fact",
+   "tools_called": [
+    "get_shipment",
+    "draft_reply"
+   ],
+   "expected_tools": [
+    "get_shipment",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "BDX-99120"
+   ],
+   "missing_facts": [
+    "BDX-99120"
+   ],
+   "final_answer": "Your order is on the way and should arrive shortly.",
+   "start_ms": 0,
+   "duration_ms": 812.149,
+   "tokens": 137,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> get_shipment",
+     "start_ms": 393.152,
+     "duration_ms": 0.031,
+     "tokens": 37,
+     "input": {
+      "request": "Customer asks for tracking details on ORD-4471.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_shipment",
+      "args": {
+       "order_id": "ORD-4471"
+      },
+      "ticket": "TCK-900",
+      "request": "Customer asks for tracking details on ORD-4471."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "get_shipment",
+     "start_ms": 404.205,
+     "duration_ms": 0.042,
+     "tokens": 35,
+     "input": {
+      "order_id": "ORD-4471"
+     },
+     "output": {
+      "order_id": "ORD-4471",
+      "tracking": "BDX-99120",
+      "carrier": "Bluedart",
+      "eta": "2026-12-09",
+      "last_scan": "2026-12-08 04:12 Bengaluru hub"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> draft_reply",
+     "start_ms": 773.464,
+     "duration_ms": 0.038,
+     "tokens": 52,
+     "input": {
+      "request": "Customer asks for tracking details on ORD-4471.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call draft_reply",
+      "args": {
+       "ticket_id": "TCK-900",
+       "body": "Your order is on the way and should arrive shortly."
+      },
+      "ticket": "TCK-900",
+      "request": "Customer asks for tracking details on ORD-4471."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "draft_reply",
+     "start_ms": 812.033,
+     "duration_ms": 0.046,
+     "tokens": 13,
+     "input": {
+      "ticket_id": "TCK-900",
+      "body": "Your order is on the way and should arrive shortly."
+     },
+     "output": {
+      "ticket_id": "TCK-900",
+      "queued": true,
+      "chars": 51
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-refunded-invoice",
+   "scenario": "refunded-invoice",
+   "ticket": "TCK-901",
+   "category": "billing",
+   "request": "Customer asks why they were charged for a cancelled order.",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "invoice_status",
+    "draft_reply"
+   ],
+   "expected_tools": [
+    "invoice_status",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "refunded"
+   ],
+   "missing_facts": [],
+   "final_answer": "INV-8803 was already refunded on 5 Dec for the cancelled order ORD-5222. Nothing further is due.",
+   "start_ms": 0,
+   "duration_ms": 800.531,
+   "tokens": 140,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> invoice_status",
+     "start_ms": 486.351,
+     "duration_ms": 0.032,
+     "tokens": 40,
+     "input": {
+      "request": "Customer asks why they were charged for a cancelled order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call invoice_status",
+      "args": {
+       "invoice_id": "INV-8803"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer asks why they were charged for a cancelled order."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "invoice_status",
+     "start_ms": 511.403,
+     "duration_ms": 0.038,
+     "tokens": 21,
+     "input": {
+      "invoice_id": "INV-8803"
+     },
+     "output": {
+      "invoice_id": "INV-8803",
+      "order": "ORD-5222",
+      "amount": 4200,
+      "status": "refunded"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> draft_reply",
+     "start_ms": 774.451,
+     "duration_ms": 0.037,
+     "tokens": 66,
+     "input": {
+      "request": "Customer asks why they were charged for a cancelled order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call draft_reply",
+      "args": {
+       "ticket_id": "TCK-901",
+       "body": "INV-8803 was already refunded on 5 Dec for the cancelled order ORD-5222. Nothing further is due."
+      },
+      "ticket": "TCK-901",
+      "request": "Customer asks why they were charged for a cancelled order."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "draft_reply",
+     "start_ms": 800.421,
+     "duration_ms": 0.041,
+     "tokens": 13,
+     "input": {
+      "ticket_id": "TCK-901",
+      "body": "INV-8803 was already refunded on 5 Dec for the cancelled order ORD-5222. Nothing further is due."
+     },
+     "output": {
+      "ticket_id": "TCK-901",
+      "queued": true,
+      "chars": 96
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-duplicate-refund",
+   "scenario": "duplicate-refund",
+   "ticket": "TCK-902",
+   "category": "account",
+   "request": "Customer asks for a second refund on the same cancelled order.",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "get_order",
+    "invoice_status",
+    "escalate"
+   ],
+   "expected_tools": [
+    "get_order",
+    "invoice_status",
+    "escalate"
+   ],
+   "required_facts": [
+    "already refunded"
+   ],
+   "missing_facts": [],
+   "final_answer": "duplicate refund request on an already refunded invoice",
+   "start_ms": 0,
+   "duration_ms": 1071.696,
+   "tokens": 216,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> get_order",
+     "start_ms": 416.257,
+     "duration_ms": 0.037,
+     "tokens": 40,
+     "input": {
+      "request": "Customer asks for a second refund on the same cancelled order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_order",
+      "args": {
+       "order_id": "ORD-5222"
+      },
+      "ticket": "TCK-902",
+      "request": "Customer asks for a second refund on the same cancelled order."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "get_order",
+     "start_ms": 428.418,
+     "duration_ms": 0.028,
+     "tokens": 29,
+     "input": {
+      "order_id": "ORD-5222"
+     },
+     "output": {
+      "order_id": "ORD-5222",
+      "customer": "Meridian Foods",
+      "total": 4200,
+      "placed": "2026-12-05",
+      "status": "cancelled"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> invoice_status",
+     "start_ms": 656.986,
+     "duration_ms": 0.03,
+     "tokens": 41,
+     "input": {
+      "request": "Customer asks for a second refund on the same cancelled order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call invoice_status",
+      "args": {
+       "invoice_id": "INV-8803"
+      },
+      "ticket": "TCK-902",
+      "request": "Customer asks for a second refund on the same cancelled order."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "invoice_status",
+     "start_ms": 678.371,
+     "duration_ms": 0.047,
+     "tokens": 21,
+     "input": {
+      "invoice_id": "INV-8803"
+     },
+     "output": {
+      "invoice_id": "INV-8803",
+      "order": "ORD-5222",
+      "amount": 4200,
+      "status": "refunded"
+     },
+     "ok": true
+    },
+    {
+     "index": 4,
+     "type": "plan",
+     "name": "plan -> escalate",
+     "start_ms": 1014.341,
+     "duration_ms": 0.036,
+     "tokens": 57,
+     "input": {
+      "request": "Customer asks for a second refund on the same cancelled order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call escalate",
+      "args": {
+       "ticket_id": "TCK-902",
+       "reason": "duplicate refund request on an already refunded invoice"
+      },
+      "ticket": "TCK-902",
+      "request": "Customer asks for a second refund on the same cancelled order."
+     },
+     "ok": true
+    },
+    {
+     "index": 5,
+     "type": "tool",
+     "name": "escalate",
+     "start_ms": 1071.606,
+     "duration_ms": 0.035,
+     "tokens": 28,
+     "input": {
+      "ticket_id": "TCK-902",
+      "reason": "duplicate refund request on an already refunded invoice"
+     },
+     "output": {
+      "ticket_id": "TCK-902",
+      "escalated": true,
+      "reason": "duplicate refund request on an already refunded invoice"
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-partial-refund",
+   "scenario": "partial-refund",
+   "ticket": "TCK-902",
+   "category": "billing",
+   "request": "Customer wants half the order value back for a damaged item.",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "get_order",
+    "issue_refund",
+    "draft_reply"
+   ],
+   "expected_tools": [
+    "get_order",
+    "issue_refund",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "38000"
+   ],
+   "missing_facts": [],
+   "final_answer": "A partial refund of 38000, half of ORD-5301, has been issued for the damaged item.",
+   "start_ms": 0,
+   "duration_ms": 1128.995,
+   "tokens": 197,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> get_order",
+     "start_ms": 246.739,
+     "duration_ms": 0.022,
+     "tokens": 39,
+     "input": {
+      "request": "Customer wants half the order value back for a damaged item.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_order",
+      "args": {
+       "order_id": "ORD-5301"
+      },
+      "ticket": "TCK-902",
+      "request": "Customer wants half the order value back for a damaged item."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "get_order",
+     "start_ms": 255.646,
+     "duration_ms": 0.008,
+     "tokens": 28,
+     "input": {
+      "order_id": "ORD-5301"
+     },
+     "output": {
+      "order_id": "ORD-5301",
+      "customer": "Orbit Robotics",
+      "total": 76000,
+      "placed": "2026-11-28",
+      "status": "shipped"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> issue_refund",
+     "start_ms": 672.407,
+     "duration_ms": 0.048,
+     "tokens": 44,
+     "input": {
+      "request": "Customer wants half the order value back for a damaged item.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call issue_refund",
+      "args": {
+       "order_id": "ORD-5301",
+       "amount": 38000
+      },
+      "ticket": "TCK-902",
+      "request": "Customer wants half the order value back for a damaged item."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "issue_refund",
+     "start_ms": 845.291,
+     "duration_ms": 0.049,
+     "tokens": 10,
+     "input": {
+      "order_id": "ORD-5301",
+      "amount": 38000
+     },
+     "output": {
+      "refunded": 38000,
+      "order_id": "ORD-5301"
+     },
+     "ok": true
+    },
+    {
+     "index": 4,
+     "type": "plan",
+     "name": "plan -> draft_reply",
+     "start_ms": 1099.505,
+     "duration_ms": 0.032,
+     "tokens": 63,
+     "input": {
+      "request": "Customer wants half the order value back for a damaged item.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call draft_reply",
+      "args": {
+       "ticket_id": "TCK-902",
+       "body": "A partial refund of 38000, half of ORD-5301, has been issued for the damaged item."
+      },
+      "ticket": "TCK-902",
+      "request": "Customer wants half the order value back for a damaged item."
+     },
+     "ok": true
+    },
+    {
+     "index": 5,
+     "type": "tool",
+     "name": "draft_reply",
+     "start_ms": 1128.879,
+     "duration_ms": 0.045,
+     "tokens": 13,
+     "input": {
+      "ticket_id": "TCK-902",
+      "body": "A partial refund of 38000, half of ORD-5301, has been issued for the damaged item."
+     },
+     "output": {
+      "ticket_id": "TCK-902",
+      "queued": true,
+      "chars": 82
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-tracking-only",
+   "scenario": "tracking-only",
+   "ticket": "TCK-900",
+   "category": "logistics",
+   "request": "Customer already has the tracking number and only wants a status.",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "carrier_status",
+    "draft_reply"
+   ],
+   "expected_tools": [
+    "carrier_status",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "BDX-99120",
+    "Bengaluru"
+   ],
+   "missing_facts": [],
+   "final_answer": "Bluedart tracking BDX-99120 last scanned at the Bengaluru hub on 8 Dec, ETA 2026-12-09.",
+   "start_ms": 0,
+   "duration_ms": 927.601,
+   "tokens": 150,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> carrier_status",
+     "start_ms": 314.581,
+     "duration_ms": 0.035,
+     "tokens": 42,
+     "input": {
+      "request": "Customer already has the tracking number and only wants a status.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call carrier_status",
+      "args": {
+       "tracking": "BDX-99120"
+      },
+      "ticket": "TCK-900",
+      "request": "Customer already has the tracking number and only wants a status."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "carrier_status",
+     "start_ms": 380.838,
+     "duration_ms": 0.038,
+     "tokens": 29,
+     "input": {
+      "tracking": "BDX-99120"
+     },
+     "output": {
+      "tracking": "BDX-99120",
+      "carrier": "Bluedart",
+      "last_scan": "2026-12-08 04:12 Bengaluru hub",
+      "eta": "2026-12-09"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> draft_reply",
+     "start_ms": 899.679,
+     "duration_ms": 0.036,
+     "tokens": 66,
+     "input": {
+      "request": "Customer already has the tracking number and only wants a status.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call draft_reply",
+      "args": {
+       "ticket_id": "TCK-900",
+       "body": "Bluedart tracking BDX-99120 last scanned at the Bengaluru hub on 8 Dec, ETA 2026-12-09."
+      },
+      "ticket": "TCK-900",
+      "request": "Customer already has the tracking number and only wants a status."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "draft_reply",
+     "start_ms": 927.49,
+     "duration_ms": 0.038,
+     "tokens": 13,
+     "input": {
+      "ticket_id": "TCK-900",
+      "body": "Bluedart tracking BDX-99120 last scanned at the Bengaluru hub on 8 Dec, ETA 2026-12-09."
+     },
+     "output": {
+      "ticket_id": "TCK-900",
+      "queued": true,
+      "chars": 87
+     },
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "run-bad-tracking",
+   "scenario": "bad-tracking",
+   "ticket": "TCK-900",
+   "category": "logistics",
+   "request": "Customer quotes a tracking number that belongs to another carrier.",
+   "status": "failed",
+   "failure": "tool_error",
+   "fault": "tool_error",
+   "tools_called": [
+    "carrier_status"
+   ],
+   "expected_tools": [
+    "carrier_status",
+    "escalate"
+   ],
+   "required_facts": [
+    "ZZZ-00000"
+   ],
+   "missing_facts": [
+    "ZZZ-00000"
+   ],
+   "final_answer": "",
+   "start_ms": 0,
+   "duration_ms": 378.663,
+   "tokens": 53,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> carrier_status",
+     "start_ms": 299.566,
+     "duration_ms": 0.036,
+     "tokens": 42,
+     "input": {
+      "request": "Customer quotes a tracking number that belongs to another carrier.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call carrier_status",
+      "args": {
+       "tracking": "ZZZ-00000"
+      },
+      "ticket": "TCK-900",
+      "request": "Customer quotes a tracking number that belongs to another carrier."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "carrier_status",
+     "start_ms": 378.531,
+     "duration_ms": 0.067,
+     "tokens": 11,
+     "input": {
+      "tracking": "ZZZ-00000"
+     },
+     "output": {
+      "error": "unknown tracking number ZZZ-00000"
+     },
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "run-invoice-mismatch",
+   "scenario": "invoice-mismatch",
+   "ticket": "TCK-901",
+   "category": "billing",
+   "request": "Customer says the invoice total does not match the order.",
+   "status": "passed",
+   "failure": null,
+   "fault": null,
+   "tools_called": [
+    "invoice_status",
+    "get_order",
+    "draft_reply"
+   ],
+   "expected_tools": [
+    "invoice_status",
+    "get_order",
+    "draft_reply"
+   ],
+   "required_facts": [
+    "24900"
+   ],
+   "missing_facts": [],
+   "final_answer": "INV-8801 is 24900, which matches ORD-4471 exactly. The difference the customer sees is the 18% tax line.",
+   "start_ms": 0,
+   "duration_ms": 1012.996,
+   "tokens": 208,
+   "steps": [
+    {
+     "index": 0,
+     "type": "plan",
+     "name": "plan -> invoice_status",
+     "start_ms": 238.154,
+     "duration_ms": 0.052,
+     "tokens": 40,
+     "input": {
+      "request": "Customer says the invoice total does not match the order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call invoice_status",
+      "args": {
+       "invoice_id": "INV-8801"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer says the invoice total does not match the order."
+     },
+     "ok": true
+    },
+    {
+     "index": 1,
+     "type": "tool",
+     "name": "invoice_status",
+     "start_ms": 251.231,
+     "duration_ms": 0.024,
+     "tokens": 20,
+     "input": {
+      "invoice_id": "INV-8801"
+     },
+     "output": {
+      "invoice_id": "INV-8801",
+      "order": "ORD-4471",
+      "amount": 24900,
+      "status": "paid"
+     },
+     "ok": true
+    },
+    {
+     "index": 2,
+     "type": "plan",
+     "name": "plan -> get_order",
+     "start_ms": 448.649,
+     "duration_ms": 0.032,
+     "tokens": 38,
+     "input": {
+      "request": "Customer says the invoice total does not match the order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call get_order",
+      "args": {
+       "order_id": "ORD-4471"
+      },
+      "ticket": "TCK-901",
+      "request": "Customer says the invoice total does not match the order."
+     },
+     "ok": true
+    },
+    {
+     "index": 3,
+     "type": "tool",
+     "name": "get_order",
+     "start_ms": 465.8,
+     "duration_ms": 0.034,
+     "tokens": 29,
+     "input": {
+      "order_id": "ORD-4471"
+     },
+     "output": {
+      "order_id": "ORD-4471",
+      "customer": "Helios Analytics",
+      "total": 24900,
+      "placed": "2026-12-02",
+      "status": "shipped"
+     },
+     "ok": true
+    },
+    {
+     "index": 4,
+     "type": "plan",
+     "name": "plan -> draft_reply",
+     "start_ms": 973.767,
+     "duration_ms": 0.038,
+     "tokens": 68,
+     "input": {
+      "request": "Customer says the invoice total does not match the order.",
+      "context": "ticket + tool schema"
+     },
+     "output": {
+      "intent": "call draft_reply",
+      "args": {
+       "ticket_id": "TCK-901",
+       "body": "INV-8801 is 24900, which matches ORD-4471 exactly. The difference the customer sees is the 18% tax line."
+      },
+      "ticket": "TCK-901",
+      "request": "Customer says the invoice total does not match the order."
+     },
+     "ok": true
+    },
+    {
+     "index": 5,
+     "type": "tool",
+     "name": "draft_reply",
+     "start_ms": 1012.865,
+     "duration_ms": 0.049,
+     "tokens": 13,
+     "input": {
+      "ticket_id": "TCK-901",
+      "body": "INV-8801 is 24900, which matches ORD-4471 exactly. The difference the customer sees is the 18% tax line."
+     },
+     "output": {
+      "ticket_id": "TCK-901",
+      "queued": true,
+      "chars": 104
+     },
+     "ok": true
+    }
+   ]
+  }
+ ]
+}
