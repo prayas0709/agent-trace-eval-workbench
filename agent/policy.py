@@ -38,8 +38,8 @@ def execute(scenario, plan=None, max_steps=None):
         if index >= limit:
             run.errors.append("step_limit")
             break
-        time.sleep(model_step_ms() / 1000)
         think_start = time.perf_counter()
+        time.sleep(model_step_ms() / 1000)
         thought = {
             "intent": f"call {tool_name}",
             "args": args,
@@ -58,8 +58,8 @@ def execute(scenario, plan=None, max_steps=None):
             "ok": True,
         })
 
-        time.sleep(tool_ms(tool_name) / 1000)
         tool_start = time.perf_counter()
+        time.sleep(tool_ms(tool_name) / 1000)
         run.tools_called.append(tool_name)
         handler = TOOLS.get(tool_name)
         ok = True
