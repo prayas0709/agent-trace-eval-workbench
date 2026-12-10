@@ -8,6 +8,10 @@ A trace viewer and eval harness for tool-using agents: what the agent decided, w
 
 ![Trace view](docs/img/trace.png)
 
+A failing run, where the tool rejected the call and the harness names it:
+
+![Failing run](docs/img/failure.png)
+
 ## The problem
 
 When an agent gets a support ticket wrong, "it failed" is not an answer anyone can act on. Was it the wrong tool, a bad argument, a tool that errored, a loop, or a reply that went out without the fact the customer asked for? Those need different fixes, and only a trace plus a graded eval set tells them apart.
